@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, session
+from flask import Flask, render_template, request, redirect, url_for, session, flash
 import requests
 import mysql.connector
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -44,10 +44,12 @@ def register():
             cursor.execute("INSERT INTO users (username, password) VALUES (%s, %s)", (username, password))
             db.commit()
             cursor.close()
+            flash("Account created successfully! Please login.", "success")
             return redirect(url_for("login"))
         except:
             cursor.close()
-            return "Username already exists!"
+            flash("Username already exists! Try another one.", "error")
+            return redirect(url_for("register"))
     return render_template("register.html")
 
 @app.route("/login", methods=["GET", "POST"])
@@ -63,19 +65,23 @@ def login():
 
         if user and check_password_hash(user["password"], password):
             session["user_id"] = user["id"]
+            flash("Login successful!", "success")
             return redirect(url_for("symptom_checker"))
         else:
-            return "Invalid credentials!"
+            flash("Invalid credentials! Please try again.", "error")
+            return redirect(url_for("login"))
     return render_template("login.html")
 
 @app.route("/logout")
 def logout():
     session.clear()
+    flash("You have been logged out.", "info")
     return redirect(url_for("login"))
 
 @app.route("/symptom_checker", methods=["GET", "POST"])
 def symptom_checker():
     if "user_id" not in session:
+        flash("Please login first!", "error")
         return redirect(url_for("login"))
 
     result = ""
@@ -114,6 +120,22 @@ def symptom_checker():
         cursor.close()
 
     return render_template("index.html", result=result)
+
+@app.route("/history")
+def history():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    cursor = db.cursor(dictionary=True)
+    cursor.execute(
+        "SELECT symptoms, result, created_at FROM symptom_history WHERE user_id=%s ORDER BY created_at DESC",
+        (session["user_id"],),
+    )
+    history_data = cursor.fetchall()
+    cursor.close()
+
+    return render_template("history.html", history=history_data)
+
 
 if __name__ == "__main__":
     app.run(debug=True)

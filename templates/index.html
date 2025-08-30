@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+    <head><title>AI Symptom Checker</title></head>
+    <body style="font-family: sans-serif; margin: 50px;">
+        <a href="{{ url_for('logout') }}">Logout</a>
+        <h2>AI Symptom Checker</h2>
+        <form method="POST">
+            <textarea name="symptoms" rows="5" cols="40" required></textarea><br><br>
+            <button type="submit">Check</button>
+        </form>
+        <hr>
+        <h3>Possible Conditions:</h3>
+        <p>{{ result }}</p>
+        <small><i>Disclaimer: This is not medical advice.</i></small>
+    </body>
+</html>

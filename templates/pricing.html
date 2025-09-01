@@ -7,37 +7,28 @@
 
 <div style="display:flex; justify-content:space-around; gap:20px; flex-wrap:wrap;">
 
-    <!-- Free Plan -->
+    {% for plan, details in pricing.items() %}
     <div style="flex:1; min-width:250px; background:white; padding:20px; border-radius:12px; box-shadow:0px 4px 12px rgba(0,0,0,0.1); text-align:center;">
-        <h3>Free Plan</h3>
-        <p>✔ 3 checks per day<br>✔ Save history<br>✖ Advanced features</p>
-        <h2>$0</h2>
-        <a href="{{ url_for('symptom_checker') }}">
-            <button style="padding:10px 20px; border:none; border-radius:8px; background:#27ae60; color:white; font-weight:bold;">Continue Free</button>
-        </a>
-    </div>
+        <h3 style="margin-bottom:10px; text-transform:capitalize;">{{ plan }} Plan</h3>
+        <p>
+            {% for feature in details.features %}
+                ✔ {{ feature }}<br>
+            {% endfor %}
+        </p>
+        <h2>₦{{ "%.2f"|format(details.amount / 100) }} / month</h2>
 
-    <!-- Premium Plan -->
-    <div style="flex:1; min-width:250px; background:white; padding:20px; border-radius:12px; box-shadow:0px 4px 12px rgba(0,0,0,0.1); text-align:center;">
-        <h3>Premium Plan</h3>
-        <p>✔ Unlimited checks<br>✔ Full history access<br>✔ Priority AI response</p>
-        <h2>$5 / month</h2>
-        <form action="{{ url_for('create_payment') }}" method="POST">
-            <input type="hidden" name="plan" value="premium">
-            <button type="submit" style="padding:10px 20px; border:none; border-radius:8px; background:#3498db; color:white; font-weight:bold;">Upgrade</button>
-        </form>
+        {% if details.price == 0 %}
+            <a href="{{ url_for('symptom_checker') }}">
+                <button style="padding:10px 20px; border:none; border-radius:8px; background:#27ae60; color:white; font-weight:bold;">Continue Free</button>
+            </a>
+        {% else %}
+            <form action="{{ url_for('create_payment') }}" method="POST">
+                <input type="hidden" name="plan" value="{{ plan }}">
+                <button type="submit" style="padding:10px 20px; border:none; border-radius:8px; background:#3498db; color:white; font-weight:bold;">Upgrade</button>
+            </form>
+        {% endif %}
     </div>
-
-    <!-- Pro Plan -->
-    <div style="flex:1; min-width:250px; background:white; padding:20px; border-radius:12px; box-shadow:0px 4px 12px rgba(0,0,0,0.1); text-align:center;">
-        <h3>Pro Plan</h3>
-        <p>✔ Everything in Premium<br>✔ Downloadable reports<br>✔ Early access features</p>
-        <h2>$10 / month</h2>
-        <form action="{{ url_for('create_payment') }}" method="POST">
-            <input type="hidden" name="plan" value="pro">
-            <button type="submit" style="padding:10px 20px; border:none; border-radius:8px; background:#8e44ad; color:white; font-weight:bold;">Upgrade</button>
-        </form>
-    </div>
+    {% endfor %}
 
 </div>
 {% endblock %}

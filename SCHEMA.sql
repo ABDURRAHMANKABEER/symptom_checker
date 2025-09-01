@@ -7,6 +7,10 @@ CREATE TABLE users (
     password VARCHAR(255)
 );
 
+ALTER TABLE users 
+ADD email VARCHAR(255) UNIQUE NOT NULL AFTER username;
+
+
 CREATE TABLE symptom_history (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT,

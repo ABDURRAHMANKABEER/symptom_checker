@@ -1,33 +1,11 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>History</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-            background: #f4f6f8;
-        }
-        h2 { color: #2c3e50; }
-        .entry {
-            background: white;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-        }
-        small { color: gray; }
-        a {
-            text-decoration: none;
-            color: #3498db;
-        }
-        a:hover { text-decoration: underline; }
-    </style>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Symptom History{% endblock %}
+
+{% block content %}
     <h2>Your Symptom History</h2>
-    <a href="{{ url_for('symptom_checker') }}">← Back</a>
-    <hr>
+    <a href="{{ url_for('symptom_checker') }}">← Back to Checker</a>
+    <hr><br>
 
     {% if history %}
         {% for row in history %}
@@ -40,5 +18,4 @@
     {% else %}
         <p>No history yet.</p>
     {% endif %}
-</body>
-</html>
+{% endblock %}

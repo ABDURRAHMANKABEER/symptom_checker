@@ -1,73 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>AI Symptom Checker</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px auto;
-            max-width: 700px;
-            background: #f9f9f9;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
-        }
-        h2 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-        textarea {
-            width: 100%;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            resize: none;
-        }
-        button {
-            margin-top: 10px;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            background: #3498db;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        button:hover {
-            background: #2980b9;
-        }
-        .result-box {
-            margin-top: 20px;
-            padding: 15px;
-            background: #ecf0f1;
-            border-radius: 8px;
-            min-height: 50px;
-        }
-        .footer {
-            margin-top: 20px;
-            font-size: 12px;
-            color: #555;
-        }
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 15px;
-        }
-        a {
-            text-decoration: none;
-            color: #3498db;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-    </style>
-</head>
-<body>
-    <div class="top-bar">
-        <div><a href="{{ url_for('history') }}">View History</a></div>
-        <div><a href="{{ url_for('logout') }}">Logout</a></div>
-    </div>
+{% extends "base.html" %}
 
+{% block title %}AI Symptom Checker{% endblock %}
+
+{% block content %}
     <h2>AI Symptom Checker</h2>
     <form method="POST">
         <label for="symptoms">Describe your symptoms:</label><br>
@@ -79,9 +14,4 @@
         <h3>Possible Conditions:</h3>
         <p>{{ result }}</p>
     </div>
-
-    <div class="footer">
-        <small><i>⚠ Disclaimer: This is an AI-generated suggestion and not a substitute for professional medical advice.</i></small>
-    </div>
-</body>
-</html>
+{% endblock %}

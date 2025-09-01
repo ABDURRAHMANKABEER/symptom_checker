@@ -1,67 +1,38 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Register</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-        .register-box {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
-            width: 350px;
-            text-align: center;
-        }
-        h2 { margin-bottom: 20px; color: #2c3e50; }
-        input {
+{% extends "base.html" %}
+
+{% block title %}Register - AI Symptom Checker{% endblock %}
+
+{% block content %}
+<div class="register-box" style="
+    background: white; 
+    padding: 30px; 
+    border-radius: 12px; 
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15); 
+    width: 350px; 
+    margin: 50px auto; 
+    text-align: center;
+">
+    <h2 style="margin-bottom: 20px; color: #2c3e50;">Create Account</h2>
+
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username" required style="
             width: 90%; padding: 12px; margin: 10px 0;
             border: 1px solid #ccc; border-radius: 8px; font-size: 14px;
-        }
-        button {
+        "><br>
+        <input type="password" name="password" placeholder="Password" required style="
+            width: 90%; padding: 12px; margin: 10px 0;
+            border: 1px solid #ccc; border-radius: 8px; font-size: 14px;
+        "><br>
+        <button type="submit" style="
             width: 95%; padding: 12px; border: none; border-radius: 8px;
             background: #27ae60; color: white; font-weight: bold; font-size: 15px;
             cursor: pointer;
-        }
-        button:hover { background: #219150; }
-        a {
-            display: block; margin-top: 15px; text-decoration: none;
-            color: #3498db; font-size: 14px;
-        }
-        a:hover { text-decoration: underline; }
+        ">Register</button>
+    </form>
 
-        /* Flash messages */
-        .flash { padding: 10px; margin: 10px 0; border-radius: 6px; font-size: 14px; }
-        .flash.error { background: #f8d7da; color: #721c24; }
-        .flash.success { background: #d4edda; color: #155724; }
-        .flash.info { background: #d1ecf1; color: #0c5460; }
-    </style>
-</head>
-<body>
-    <div class="register-box">
-        <h2>Create Account</h2>
-
-        <!-- Flash messages -->
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, msg in messages %}
-                    <div class="flash {{ category }}">{{ msg }}</div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-
-        <form method="POST">
-            <input type="text" name="username" placeholder="Username" required><br>
-            <input type="password" name="password" placeholder="Password" required><br>
-            <button type="submit">Register</button>
-        </form>
-        <a href="{{ url_for('login') }}">Already have an account? Login</a>
-    </div>
-</body>
-</html>
+    <a href="{{ url_for('login') }}" style="
+        display: block; margin-top: 15px; text-decoration: none;
+        color: #3498db; font-size: 14px;
+    ">Already have an account? Login</a>
+</div>
+{% endblock %}

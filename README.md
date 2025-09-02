@@ -93,7 +93,6 @@ http://127.0.0.1:5000/
 ### 💳 Pricing Plans
 ![Pricing Screenshot](screenshots/pricing.JPG)
 
-*(Add actual screenshots to a `/screenshots` folder in repo)*
 
 ---
 

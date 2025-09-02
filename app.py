@@ -336,7 +336,7 @@ def symptom_checker():
                 {
                     "role": "system",
                     "content": (
-                        "You are Dr. Aida, a compassionate and knowledgeable virtual health assistant. "
+                        "You are Dr. UMMI, a compassionate and knowledgeable virtual health assistant. "
                         "When users describe their symptoms, respond in a clear, empathetic, and human tone. "
                         "Your response should include:\n"
                         "- A short reassuring introduction.\n"

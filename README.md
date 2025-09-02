@@ -6,7 +6,7 @@ Dr. UMMI helps users understand possible health conditions from their symptoms, 
 ---
 
 ## 🌍 Live Demo
-🔗 [Add your deployed app link here once hosted]  
+🔗 [live Link](http://mkaboul.pythonanywhere.com/login) 
 
 ---
 
@@ -82,16 +82,16 @@ http://127.0.0.1:5000/
 ## 📸 Screenshots
 
 ### 🔑 Login & Register
-![Login Screenshot](screenshots/login.jpg)
+![Login Screenshot](screenshots/login.JPG)
 
 ### 🩺 Symptom Checker
-![Checker Screenshot](screenshots/home.jpg)
+![Checker Screenshot](screenshots/home.JPG)
 
 ### 📜 History Page
-![History Screenshot](screenshots/history.jpg)
+![History Screenshot](screenshots/history.JPG)
 
 ### 💳 Pricing Plans
-![Pricing Screenshot](screenshots/pricing.jpg)
+![Pricing Screenshot](screenshots/pricing.JPG)
 
 *(Add actual screenshots to a `/screenshots` folder in repo)*
 
